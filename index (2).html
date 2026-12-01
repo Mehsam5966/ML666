@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ML5555 | Gaming Lounge</title>
+<style>
+:root{--gold:#e8bd55;--gold2:#ffdf83;--bg:#090a0d;--panel:#15171d;--muted:#9da3ad;--line:#2a2d35}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#3b2b0c 0,#101116 35%,#090a0d 72%);color:#f7f4ec;font:15px system-ui,Arial,sans-serif}
+header{position:sticky;top:0;background:#0b0c10ed;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:2}
+nav{max-width:1100px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:25px;font-weight:900;letter-spacing:2px;color:var(--gold)}.brand span{color:#fff}
+button{cursor:pointer;border:1px solid #725b2b;border-radius:10px;padding:10px 15px;background:linear-gradient(135deg,#f2d27c,#b8892e);color:#17120a;font-weight:800}
+button.secondary{background:#1a1c22;color:#f5d989;border-color:#444}button:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:1100px;margin:28px auto;padding:0 18px}.hero{padding:38px 25px;border:1px solid #69552b;border-radius:20px;background:linear-gradient(120deg,#211a0e,#14151a 60%,#21190b);text-align:center}
+h1{font-size:clamp(34px,7vw,60px);margin:0;color:var(--gold2);letter-spacing:3px}h2{font-size:22px;margin:0 0 14px}p{color:var(--muted);line-height:1.6}.eyebrow{color:var(--gold);font-weight:800;letter-spacing:3px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin:20px 0}
+.card{background:linear-gradient(145deg,#1a1c22,#111217);border:1px solid var(--line);border-radius:16px;padding:19px}.card h3{margin:8px 0;color:#f5d989}.symbol{font-size:34px}.muted{color:var(--muted);font-size:13px}.balance{font-size:32px;color:var(--gold2);font-weight:850}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.tab{background:#17191f;color:#eee;border:1px solid var(--line)}.tab.active{background:#4a3818;color:#ffe29a;border-color:#a98539}
+section.view{display:none}section.view.active{display:block}.field{display:block;width:100%;padding:12px;border:1px solid #393d47;border-radius:9px;background:#0e1015;color:#fff;margin:8px 0 14px}
+.notice{padding:13px 15px;border:1px solid #725b2b;background:#211b10;color:#f2d58c;border-radius:12px;margin:16px 0}.game{min-height:145px;display:grid;place-items:center;background:linear-gradient(135deg,#30230d,#17181e);border:1px solid #725b2b;border-radius:14px;font-size:42px}
+footer{text-align:center;padding:35px 15px;color:#777;font-size:12px;border-top:1px solid var(--line);margin-top:40px}
+@media(max-width:520px){nav{padding:12px}main{margin:18px auto}.hero{padding:28px 15px}.grid{grid-template-columns:1fr 1fr}.card{padding:14px}.balance{font-size:25px}}
+</style>
+</head>
+<body>
+<header><nav><div class="brand">ML<span>5555</span></div><button class="secondary" onclick="show('account')">My Account</button></nav></header>
+<main>
+<div class="hero"><div class="eyebrow">WELCOME TO</div><h1>ML5555</h1><p>BLACK & GOLD GAMING LOUNGE</p><button onclick="show('games')">Explore Games</button></div>
+<div class="notice"><b>DEMO ONLY:</b> This is a visual prototype. No real deposits, withdrawals, prizes or cash gambling are available. Demo credits have no monetary value.</div>
+<div class="tabs">
+<button class="tab active" data-view="home" onclick="show('home')">Home</button><button class="tab" data-view="games" onclick="show('games')">Games</button><button class="tab" data-view="wallet" onclick="show('wallet')">Demo Wallet</button><button class="tab" data-view="account" onclick="show('account')">Login / Signup</button>
+</div>
+<section id="home" class="view active">
+<h2>Featured Games</h2><div class="grid">
+<div class="card"><div class="symbol">🎰</div><h3>Golden Reels</h3><p>Slot-style demo interface</p><button onclick="show('games')">Play Demo</button></div>
+<div class="card"><div class="symbol">💎</div><h3>Lucky Gems</h3><p>Casual matching game concept</p><button onclick="show('games')">Explore</button></div>
+<div class="card"><div class="symbol">🏆</div><h3>Daily Challenge</h3><p>Practice with non-cash points</p><button onclick="show('games')">View</button></div>
+</div></section>
+<section id="games" class="view"><h2>Games Lounge</h2><p>Choose a demo game. No money is wagered and no winnings can be withdrawn.</p><div class="grid">
+<div class="card"><div class="game">🍒 ⭐ 🍋</div><h3>Golden Reels</h3><button onclick="spin()">Spin Demo</button><p id="spinResult" class="muted">Ready to try?</p></div>
+<div class="card"><div class="game">💎 💠 💎</div><h3>Lucky Gems</h3><p class="muted">Game preview only</p><button onclick="alert('Demo preview only')">Open Preview</button></div>
+</div></section>
+<section id="wallet" class="view"><h2>Demo Wallet</h2><div class="card"><p>Available demo credits</p><div class="balance" id="balance">PKR 5,000</div><p class="muted">Illustrative points only — not real currency.</p><button onclick="addCredits()">Add 500 Demo Credits</button> <button class="secondary" onclick="resetCredits()">Reset</button></div><div class="notice">Deposit and cash withdrawal are intentionally unavailable in this prototype.</div></section>
+<section id="account" class="view"><h2>Account Demo</h2><div class="grid"><div class="card"><h3>Login</h3><label class="muted">Email</label><input class="field" type="email" placeholder="you@example.com"><label class="muted">Password</label><input class="field" type="password" placeholder="Demo password"><button onclick="alert('Demo only: no account is created or stored.')">Login Demo</button></div><div class="card"><h3>Sign Up</h3><label class="muted">Display name</label><input class="field" placeholder="Your name"><label class="muted">Email</label><input class="field" type="email" placeholder="you@example.com"><label class="muted">Password</label><input class="field" type="password" placeholder="Create password"><button onclick="alert('Demo only: signup is not connected to a server.')">Create Demo Account</button></div></div><p class="muted">Do not enter a real password. This front-end demo has no secure user database or authentication.</p></section>
+</main><footer>© ML5555 • Prototype website • Demo credits only • No real-money gaming</footer>
+<script>
+function show(id){document.querySelectorAll('section.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'})}
+let credits=5000;function render(){document.getElementById('balance').textContent='PKR '+credits.toLocaleString('en-PK')}
+function addCredits(){credits+=500;render()}function resetCredits(){credits=5000;render()}
+function spin(){const a=['🍒','⭐','🍋','💎','7️⃣'];document.getElementById('spinResult').textContent=a[Math.floor(Math.random()*a.length)]+' '+a[Math.floor(Math.random()*a.length)]+' '+a[Math.floor(Math.random()*a.length)]+' — demo spin only'}
+render();
+</script></body></html>
